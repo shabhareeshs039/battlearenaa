@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Arena — Gaming Tournament Registration</title>
+<link rel="stylesheet" href="style.css">
+<script src="vendor/jquery.min.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">BA</span><span>BATTLE<span class="lime">ARENA</span></span></a>
+    <nav aria-label="Main navigation"><a href="#games">Games</a><a href="#rules">Rules</a><a class="nav-button" href="#register">Register ↗</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <p class="kicker"><span class="pulse"></span> Campus esports · registration demo</p>
+      <h1 id="hero-title">ENTER THE<br><span>ARENA.</span></h1>
+      <p>Choose your game. Assemble your squad. Make every round count.</p>
+      <a class="btn primary" href="#register">Register to play <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-caption">BGMI <span>/</span> VALORANT <span>/</span> FREE FIRE</div>
+  </section>
+
+  <section class="container games-section" id="games" aria-labelledby="games-title">
+    <div class="section-head"><h2 id="games-title">Choose your battleground.</h2><p>Three games. One arena.</p></div>
+    <div class="game-grid">
+      <article class="game-card bgmi"><span class="game-symbol" aria-hidden="true">BR</span><div><h3>BGMI</h3><p>Solo · Duo · Squad</p></div><a href="#register" class="game-select" data-game="BGMI" aria-label="Register for BGMI">↗</a></article>
+      <article class="game-card valorant"><span class="game-symbol" aria-hidden="true">5V5</span><div><h3>Valorant</h3><p>Team of five</p></div><a href="#register" class="game-select" data-game="Valorant" aria-label="Register for Valorant">↗</a></article>
+      <article class="game-card freefire"><span class="game-symbol" aria-hidden="true">FF</span><div><h3>Free Fire</h3><p>Solo · Duo · Squad</p></div><a href="#register" class="game-select" data-game="Free Fire" aria-label="Register for Free Fire">↗</a></article>
+    </div>
+  </section>
+
+  <section class="container registration" id="register" aria-labelledby="form-title">
+    <div class="section-head"><div><p class="kicker">Player enrollment</p><h2 id="form-title">Lock in your spot.</h2></div><button class="btn subtle" type="button" id="sample" hidden>Fill sample data</button></div>
+    <div class="registration-grid">
+      <form class="form-card" id="registration-form" action="submit.php" method="post" accept-charset="UTF-8">
+        <p class="form-note">All fields marked * are required. Use fictional data for this academic demonstration.</p>
+        <fieldset>
+          <legend>Player details</legend>
+          <div class="field-grid">
+            <label>Full name *<input required maxlength="100" autocomplete="name" name="full_name" id="full_name" placeholder="Enter your name"></label>
+            <label>In-game username *<input required maxlength="30" name="username" id="username" placeholder="Your gamer tag"></label>
+            <label>Email address *<input type="email" required maxlength="254" autocomplete="email" name="email" id="email" placeholder="player@example.com"></label>
+            <label>College / institution *<input required maxlength="150" name="college" id="college" placeholder="Your college name"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Tournament details</legend>
+          <div class="field-grid">
+            <label>Game *
+              <select name="game" id="game" required>
+                <option value="">Select a game</option><option>BGMI</option><option>Valorant</option><option>Free Fire</option>
+              </select>
+            </label>
+            <label>Participation mode *
+              <select name="mode" id="mode" required>
+                <option value="">Select mode</option>
+                <option value="Solo">Solo — 1 player</option>
+                <option value="Duo">Duo — 2 players</option>
+                <option value="Squad">Squad — 4 players</option>
+                <option value="Team of 5">Team — 5 players</option>
+              </select>
+            </label>
+            <label>Game experience *
+              <select name="experience" id="experience" required><option value="">Select experience</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+            </label>
+            <label>Preferred session *
+              <select name="session" id="session" required><option value="">Select session</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+            </label>
+          </div>
+          <p class="field-help" id="mode-help">Valorant requires a five-player team. BGMI and Free Fire offer solo, duo and squad modes.</p>
+        </fieldset>
+        <fieldset id="team-fields">
+          <legend>Team roster</legend>
+          <p class="field-help">For team modes, enter your team name and the gamer tags of your teammates. The captain is already included.</p>
+          <div class="field-grid">
+            <label id="team-name-label" class="full">Team name <span class="conditional-star" hidden>*</span><input name="team_name" id="team_name" maxlength="60" placeholder="Your team name"></label>
+            <label class="teammate">Teammate 1 <span class="conditional-star" hidden>*</span><input name="player1" id="player1" maxlength="30" placeholder="Gamer tag"></label>
+            <label class="teammate">Teammate 2 <span class="conditional-star" hidden>*</span><input name="player2" id="player2" maxlength="30" placeholder="Gamer tag"></label>
+            <label class="teammate">Teammate 3 <span class="conditional-star" hidden>*</span><input name="player3" id="player3" maxlength="30" placeholder="Gamer tag"></label>
+            <label class="teammate">Teammate 4 <span class="conditional-star" hidden>*</span><input name="player4" id="player4" maxlength="30" placeholder="Gamer tag"></label>
+          </div>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="confirm" value="yes" required><span>I understand this is a lab demo and agree to fair play and display of the entered data. *</span></label>
+        <div class="actions"><button type="reset" class="btn subtle">Reset</button><button type="submit" class="btn primary">Submit registration <span aria-hidden="true">↗</span></button></div>
+        <noscript><p class="field-help">JavaScript is off. Choose a compatible game and mode, and enter only the teammates needed for your chosen mode.</p></noscript>
+      </form>
+
+      <aside class="preview" aria-labelledby="preview-title">
+        <div class="preview-head"><p class="kicker"><span class="pulse"></span> Live preview</p><h3 id="preview-title">Your player pass</h3></div>
+        <div class="pass-preview">
+          <div class="pass-brand"><span>BATTLE<span class="lime">ARENA</span></span><span class="mono">PLAYER</span></div>
+          <p class="preview-label">GAMER TAG</p><strong id="preview-name">Your gamer tag</strong>
+          <div class="preview-row"><div><span>Game</span><b id="preview-game">Not selected</b></div><div><span>Mode</span><b id="preview-mode">Not selected</b></div></div>
+          <div class="barcode" aria-hidden="true"></div>
+          <span class="pass-watermark">Preview · not a valid entry pass</span>
+        </div>
+        <div class="progress-label"><span>Required fields completed</span><strong id="progress-text">0%</strong></div>
+        <progress id="progress" value="0" max="100" aria-label="Form completion"></progress>
+        <p class="field-help">Your formatted registration summary appears after submission.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="rules" class="container rules">
+    <h2>Fair play rules</h2>
+    <div class="rules-grid">
+      <div><h3>Play fair.</h3><p>No cheats, exploits or unauthorized software.</p></div>
+      <div><h3>Respect all players.</h3><p>Keep communication respectful and inclusive.</p></div>
+      <div><h3>Check your roster.</h3><p>Enter the correct player tags for your chosen mode.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container"><strong>BATTLE<span class="lime">ARENA</span></strong><p>Academic demonstration · Developed by Shabhareesh.S · BCSL504 Web Technology Lab</p><small>Unofficial concept. No real tournament, payment or database registration is provided.</small></div></footer>
+</body>
+</html>
